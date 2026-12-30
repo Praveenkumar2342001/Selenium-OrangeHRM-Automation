@@ -4,13 +4,14 @@ package in.page;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
+import org.openqa.selenium.JavascriptExecutor;
 public class Pim {
 
     WebDriver driver;
@@ -153,26 +154,28 @@ public void clickSaveButton() {
         employeeList.click();
     }
 
-    public void searchEmployee(String name) {
 
-        // Wait for Employee Name field
-        wait.until(ExpectedConditions.visibilityOf(employeeName));
 
-        // Enter employee name
-        employeeName.clear();
-        employeeName.sendKeys(name);
+public void searchEmployee(String name) {
 
-        // Click Search button
-        wait.until(ExpectedConditions.elementToBeClickable(searchButton));
-        searchButton.click();
+    // Wait for Employee Name field
+    wait.until(ExpectedConditions.visibilityOf(employeeName));
 
-        // Wait for search results to load
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(
-            By.className("oxd-form-loader")
-        ));
+    // Enter employee name
+    employeeName.clear();
+    employeeName.sendKeys(name);
 
-        System.out.println("Employee search completed");
-    }
+    // Click Search button
+    wait.until(ExpectedConditions.elementToBeClickable(searchButton));
+    searchButton.click();
+
+    // Wait for search loading to finish
+    wait.until(ExpectedConditions.invisibilityOfElementLocated(
+        By.className("oxd-form-loader")
+    ));
+
+    System.out.println("Employee search completed");
+}
 
 public void clickEditEmployee(String first, String last) {
 
@@ -219,6 +222,7 @@ public void clickEditEmployee(String first, String last) {
     ));
 
     System.out.println("Edit Employee page opened successfully");
+    
 }
 
 
@@ -259,21 +263,171 @@ public void updateLastName(String updatedName) {
 
     System.out.println("Last Name updated successfully");
 }
-    public boolean isEmployeePresent(String first, String last) {
 
-        By employeeRow = By.xpath(
-            "//div[contains(@class,'oxd-table-card')]" +
-            "[.//div[normalize-space()='" + first + "']]" +
-            "[.//div[normalize-space()='" + last + "']]"
+public boolean isEmployeePresent(String first, String last) {
+
+    By employeeRow = By.xpath(
+        "//div[contains(@class,'oxd-table-card')" +
+        " and contains(.,'" + first + "')" +
+        " and contains(.,'" + last + "')]"
+    );
+
+    try {
+        WebElement row = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(employeeRow)
         );
 
-        try {
-            return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(employeeRow)
-            ).isDisplayed();
+        System.out.println("Employee found: " + row.getText());
+        return true;
 
-        } catch (org.openqa.selenium.TimeoutException e) {
-            return false;
-        }
+    } catch (TimeoutException e) {
+        System.out.println("Employee not found.");
+        return false;
     }
 }
+
+
+    // Get Employee First Name
+
+public String getEmployeeFirstName() {
+
+    By firstNameField = By.name("firstName");
+
+    WebElement firstNameInput = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(firstNameField)
+    );
+
+    // Wait until First Name contains a value
+    wait.until(driver ->
+        !driver.findElement(firstNameField)
+               .getAttribute("value").trim().isEmpty()
+    );
+
+    String actualValue = firstNameInput.getAttribute("value");
+
+    System.out.println("First Name Retrieved: " + actualValue);
+
+    return actualValue;
+}
+
+    // Get Employee Last Name
+
+public String getEmployeeLastName() {
+
+    By lastNameField = By.name("lastName");
+
+    WebElement lastNameInput = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(lastNameField)
+    );
+
+    // Wait until Last Name contains a value
+    wait.until(driver ->
+        !driver.findElement(lastNameField)
+               .getAttribute("value").trim().isEmpty()
+    );
+
+    String actualValue = lastNameInput.getAttribute("value");
+
+    System.out.println("Last Name Retrieved: " + actualValue);
+
+    return actualValue;
+}
+
+
+
+
+public void clickDeleteEmployee(String first, String last) {
+
+    By employeeRow = By.xpath(
+        "//div[contains(@class,'oxd-table-card')" +
+        " and contains(.,'" + first + "')" +
+        " and contains(.,'" + last + "')]"
+    );
+
+    WebElement row = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(employeeRow)
+    );
+
+    System.out.println("Employee row located successfully");
+
+    // Locate Delete button inside employee row
+    WebElement deleteButton = row.findElement(
+        By.xpath(".//button[.//i[contains(@class,'bi-trash')]]")
+    );
+
+    // Scroll down to the Delete button
+    JavascriptExecutor js = (JavascriptExecutor) driver;
+
+    js.executeScript(
+        "arguments[0].scrollIntoView({block: 'center'});",
+        deleteButton
+    );
+
+    // Wait until Delete button is clickable
+    wait.until(ExpectedConditions.elementToBeClickable(deleteButton));
+
+    // Click Delete button
+    deleteButton.click();
+
+    System.out.println("Delete button clicked successfully");
+
+    // Wait for confirmation popup
+    wait.until(ExpectedConditions.visibilityOfElementLocated(
+        By.xpath("//button[normalize-space()='Yes, Delete']")
+    ));
+
+    System.out.println("Delete confirmation popup displayed");
+}
+
+
+
+
+public void confirmDeleteEmployee() {
+
+    By confirmDelete = By.xpath(
+        "//button[normalize-space()='Yes, Delete']"
+    );
+
+    WebElement confirmButton = wait.until(
+        ExpectedConditions.elementToBeClickable(confirmDelete)
+    );
+
+    confirmButton.click();
+
+    System.out.println("Employee deletion confirmed");
+}
+
+
+
+public boolean isEmployeeDeleted(String first, String last) {
+
+    By employeeRow = By.xpath(
+        "//div[contains(@class,'oxd-table-card')]" +
+        "[.//div[normalize-space()='" + first + "']]" +
+        "[.//div[normalize-space()='" + last + "']]"
+    );
+
+    try {
+
+        // Wait until the employee row disappears
+        wait.until(
+            ExpectedConditions.invisibilityOfElementLocated(employeeRow)
+        );
+
+        System.out.println("Employee record deleted successfully");
+
+        return true;
+
+    } catch (TimeoutException e) {
+
+        System.out.println("Employee record still exists");
+
+        return false;
+    }
+}
+
+
+
+
+}
+

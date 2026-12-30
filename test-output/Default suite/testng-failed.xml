@@ -5,9 +5,9 @@
     <classes>
       <class name="in.tests.PIMTest">
         <methods>
+          <include name="deleteEmployeeTest"/>
           <include name="tearDown"/>
           <include name="setUp"/>
-          <include name="editEmployeeTest"/>
         </methods>
       </class> <!-- in.tests.PIMTest -->
     </classes>

@@ -1,25 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-24T14:06:19 IST" name="Default suite" finished-at="2026-12-24T14:06:44 IST" duration-ms="25677">
+  <suite started-at="2026-12-30T12:02:49 IST" name="Default suite" finished-at="2026-12-30T12:03:21 IST" duration-ms="31859">
     <groups>
     </groups>
-    <test started-at="2026-12-24T14:06:19 IST" name="Default test" finished-at="2026-12-24T14:06:44 IST" duration-ms="25677">
-      <class name="in.tests.PIMTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:in.tests.PIMTest@3835c46]" started-at="2026-12-24T14:06:19 IST" name="setUp" finished-at="2026-12-24T14:06:33 IST" duration-ms="13909" status="PASS">
+    <test started-at="2026-12-30T12:02:49 IST" name="Default test" finished-at="2026-12-30T12:03:21 IST" duration-ms="31859">
+      <class name="in.tests.LoginTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:02:49 IST" name="setUp" finished-at="2026-12-30T12:02:57 IST" duration-ms="7044" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="editEmployeeTest()[pri:0, instance:in.tests.PIMTest@3835c46]" started-at="2026-12-24T14:06:33 IST" name="editEmployeeTest" finished-at="2026-12-24T14:06:44 IST" duration-ms="11647" status="PASS">
+        <test-method signature="emptyFieldsTest()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:02:57 IST" name="emptyFieldsTest" finished-at="2026-12-30T12:02:57 IST" duration-ms="623" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- editEmployeeTest -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:in.tests.PIMTest@3835c46]" started-at="2026-12-24T14:06:44 IST" name="tearDown" finished-at="2026-12-24T14:06:44 IST" duration-ms="103" status="PASS">
+        </test-method> <!-- emptyFieldsTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:02:57 IST" name="tearDown" finished-at="2026-12-30T12:02:57 IST" duration-ms="85" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- in.tests.PIMTest -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:02:57 IST" name="setUp" finished-at="2026-12-30T12:03:02 IST" duration-ms="4404" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="invalidLoginTest()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:03:02 IST" name="invalidLoginTest" finished-at="2026-12-30T12:03:04 IST" duration-ms="2144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidLoginTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:03:04 IST" name="tearDown" finished-at="2026-12-30T12:03:04 IST" duration-ms="87" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:03:04 IST" name="setUp" finished-at="2026-12-30T12:03:09 IST" duration-ms="5417" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="logoutTest()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:03:09 IST" name="logoutTest" finished-at="2026-12-30T12:03:15 IST" duration-ms="5374" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- logoutTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:03:15 IST" name="tearDown" finished-at="2026-12-30T12:03:15 IST" duration-ms="92" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:03:15 IST" name="setUp" finished-at="2026-12-30T12:03:19 IST" duration-ms="4118" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="validLoginTest()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:03:19 IST" name="validLoginTest" finished-at="2026-12-30T12:03:21 IST" duration-ms="2356" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validLoginTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:in.tests.LoginTest@20ce78ec]" started-at="2026-12-30T12:03:21 IST" name="tearDown" finished-at="2026-12-30T12:03:21 IST" duration-ms="90" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- in.tests.LoginTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>
