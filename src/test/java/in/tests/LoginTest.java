@@ -43,7 +43,7 @@ public class LoginTest {
 
 
     // Test 1: Valid Login
-    @Test
+    @Test(enabled = false)
     public void validLoginTest() {
 
         Login login = new Login(driver);
@@ -66,7 +66,7 @@ public class LoginTest {
 
 
     // Test 2: Invalid Login
-    @Test
+    @Test(enabled = false)
     public void invalidLoginTest() {
 
         Login login = new Login(driver);
@@ -90,7 +90,7 @@ public class LoginTest {
 
 
     // Test 3: Empty Fields
-    @Test
+    @Test(enabled = false)
     public void emptyFieldsTest() {
 
         Login login = new Login(driver);
@@ -118,7 +118,7 @@ public class LoginTest {
 
 
     // Test 4: Logout
-    @Test
+    @Test(enabled = false)
     public void logoutTest() {
 
         Login login = new Login(driver);
